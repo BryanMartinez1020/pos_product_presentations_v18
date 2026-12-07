@@ -1,0 +1,87 @@
+<odoo>
+  <record id="product_template_form_view_presentations" model="ir.ui.view">
+    <field name="name">product.template.form.pos.presentations</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Presentaciones POS" name="pos_presentations">
+          <div class="alert alert-info" role="alert">
+            Indique el precio con IVA antes del descuento y, si corresponde, el porcentaje de descuento.
+            Odoo calcula el precio con descuento automáticamente.
+            En el POS, el precio final se dividirá entre la equivalencia para calcular el precio por unidad.
+            La equivalencia admite decimales según la precisión de la unidad de inventario.
+          </div>
+          <div class="alert alert-info" role="alert" invisible="product_variant_count &lt;= 1">
+            Este producto tiene varias variantes. Use el botón <strong>Variantes</strong>
+            de la parte superior y configure las presentaciones dentro de cada variante.
+          </div>
+          <field name="pos_presentation_ids"
+                 invisible="product_variant_count != 1"
+                 context="{'default_product_id': product_variant_id}">
+            <list editable="bottom">
+              <field name="sequence" widget="handle"/>
+              <field name="name"/>
+              <field name="barcode" placeholder="Escriba o escanee"/>
+              <button name="action_generate_barcode" type="object" string="Generar" invisible="barcode"
+                      groups="point_of_sale.group_pos_manager"/>
+              <field name="has_legacy_generated_barcode" column_invisible="True"/>
+              <button name="action_replace_legacy_barcode" type="object" string="Convertir a EAN-13"
+                      invisible="not has_legacy_generated_barcode" groups="point_of_sale.group_pos_manager"
+                      confirm="Se reemplazará el código PP de esta presentación. Las etiquetas anteriores deberán sustituirse. ¿Desea continuar?"/>
+              <button name="action_print_barcode" type="object" string="Imprimir" invisible="not barcode"/>
+              <field name="quantity_units" string="Unidades que contiene" options="{'type': 'number'}"/>
+              <field name="final_price" widget="presentation_price" options="{'currency_field': 'currency_id'}"/>
+              <field name="discount_percent"/>
+              <field name="discounted_final_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+              <field name="discounted_price" optional="hide"/>
+              <field name="currency_id" column_invisible="True"/>
+              <field name="company_id" optional="show" groups="base.group_multi_company"/>
+              <field name="active"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="product_normal_form_view_presentations" model="ir.ui.view">
+    <field name="name">product.product.form.pos.presentations</field>
+    <field name="model">product.product</field>
+    <field name="inherit_id" ref="product.product_normal_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Presentaciones POS" name="pos_presentations">
+          <div class="alert alert-info" role="alert">
+            Indique el precio con IVA antes del descuento y, si corresponde, el porcentaje de descuento.
+            Odoo calcula el precio con descuento automáticamente.
+            En el POS, el precio final se dividirá entre la equivalencia para calcular el precio por unidad.
+            La equivalencia admite decimales según la precisión de la unidad de inventario.
+          </div>
+          <field name="pos_presentation_ids" context="{'default_product_id': id}">
+            <list editable="bottom">
+              <field name="sequence" widget="handle"/>
+              <field name="name"/>
+              <field name="barcode" placeholder="Escriba o escanee"/>
+              <button name="action_generate_barcode" type="object" string="Generar" invisible="barcode"
+                      groups="point_of_sale.group_pos_manager"/>
+              <field name="has_legacy_generated_barcode" column_invisible="True"/>
+              <button name="action_replace_legacy_barcode" type="object" string="Convertir a EAN-13"
+                      invisible="not has_legacy_generated_barcode" groups="point_of_sale.group_pos_manager"
+                      confirm="Se reemplazará el código PP de esta presentación. Las etiquetas anteriores deberán sustituirse. ¿Desea continuar?"/>
+              <button name="action_print_barcode" type="object" string="Imprimir" invisible="not barcode"/>
+              <field name="quantity_units" string="Unidades que contiene" options="{'type': 'number'}"/>
+              <field name="final_price" widget="presentation_price" options="{'currency_field': 'currency_id'}"/>
+              <field name="discount_percent"/>
+              <field name="discounted_final_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+              <field name="discounted_price" optional="hide"/>
+              <field name="currency_id" column_invisible="True"/>
+              <field name="company_id" optional="show" groups="base.group_multi_company"/>
+              <field name="active"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

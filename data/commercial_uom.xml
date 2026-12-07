@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Peso. Odoo ya aporta g, kg, oz, lb y t. -->
+    <record id="uom_milligram" model="uom.uom">
+        <field name="name">Miligramo</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.000001"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_quarter_lb" model="uom.uom">
+        <field name="name">Cuarto de libra</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.1133980925"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_half_lb" model="uom.uom">
+        <field name="name">Media libra</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.226796185"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_three_quarters_lb" model="uom.uom">
+        <field name="name">Tres cuartos de libra</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.3401942775"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_arroba" model="uom.uom">
+        <field name="name">Arroba (25 lb)</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="11.33980925"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_quintal" model="uom.uom">
+        <field name="name">Quintal (100 lb)</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="45.35923700"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bag_1_lb" model="uom.uom">
+        <field name="name">Bolsa de 1 libra</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.45359237"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bag_2_lb" model="uom.uom">
+        <field name="name">Bolsa de 2 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.90718474"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bag_5_lb" model="uom.uom">
+        <field name="name">Bolsa de 5 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2.26796185"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bag_10_lb" model="uom.uom">
+        <field name="name">Bolsa de 10 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="4.53592370"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_block_5_lb" model="uom.uom">
+        <field name="name">Bloque de 5 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2.26796185"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_block_10_lb" model="uom.uom">
+        <field name="name">Bloque de 10 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="4.53592370"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_block_20_lb" model="uom.uom">
+        <field name="name">Bloque de 20 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="9.07184740"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_5_lb" model="uom.uom">
+        <field name="name">Recipiente de 5 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2.26796185"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_10_lb" model="uom.uom">
+        <field name="name">Recipiente de 10 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="4.53592370"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_20_lb" model="uom.uom">
+        <field name="name">Recipiente de 20 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="9.07184740"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_25_lb" model="uom.uom">
+        <field name="name">Recipiente de 25 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="11.33980925"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_sack_25_lb" model="uom.uom">
+        <field name="name">Saco de 25 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="11.33980925"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_sack_50_lb" model="uom.uom">
+        <field name="name">Saco de 50 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="22.67961850"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_sack_100_lb" model="uom.uom">
+        <field name="name">Saco de 100 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="45.35923700"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_sack_200_lb" model="uom.uom">
+        <field name="name">Saco de 200 libras</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="90.71847400"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_sack_25_kg" model="uom.uom">
+        <field name="name">Saco de 25 kilogramos</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="25"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_sack_50_kg" model="uom.uom">
+        <field name="name">Saco de 50 kilogramos</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="50"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Unidades. Odoo ya aporta Unidad y Docena. -->
+    <record id="uom_pair" model="uom.uom">
+        <field name="name">Par</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_half_dozen" model="uom.uom">
+        <field name="name">Media docena</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="6"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_one_and_half_dozen" model="uom.uom">
+        <field name="name">Docena y media</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="18"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_hundred" model="uom.uom">
+        <field name="name">Centenar</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="100"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_thousand" model="uom.uom">
+        <field name="name">Millar</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1000"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_4" model="uom.uom">
+        <field name="name">Caja de 4 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="4"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_6" model="uom.uom">
+        <field name="name">Caja de 6 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="6"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_8" model="uom.uom">
+        <field name="name">Caja de 8 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="8"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_10" model="uom.uom">
+        <field name="name">Caja de 10 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="10"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_12" model="uom.uom">
+        <field name="name">Caja de 12 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="12"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_15" model="uom.uom">
+        <field name="name">Caja de 15 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="15"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_18" model="uom.uom">
+        <field name="name">Caja de 18 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="18"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_20" model="uom.uom">
+        <field name="name">Caja de 20 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="20"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_24" model="uom.uom">
+        <field name="name">Caja de 24 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="24"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_30" model="uom.uom">
+        <field name="name">Caja de 30 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="30"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_36" model="uom.uom">
+        <field name="name">Caja de 36 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="36"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_48" model="uom.uom">
+        <field name="name">Caja de 48 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="48"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_50" model="uom.uom">
+        <field name="name">Caja de 50 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="50"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_60" model="uom.uom">
+        <field name="name">Caja de 60 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="60"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_box_100" model="uom.uom">
+        <field name="name">Caja de 100 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="100"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_egg_carton_12" model="uom.uom">
+        <field name="name">Cartón de 12 huevos</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="12"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_egg_carton_15" model="uom.uom">
+        <field name="name">Cartón de 15 huevos</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="15"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_egg_carton_24" model="uom.uom">
+        <field name="name">Cartón de 24 huevos</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="24"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_egg_carton_30" model="uom.uom">
+        <field name="name">Cartón de 30 huevos</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="30"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_tray_6" model="uom.uom">
+        <field name="name">Bandeja de 6 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="6"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_tray_12" model="uom.uom">
+        <field name="name">Bandeja de 12 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="12"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_tray_24" model="uom.uom">
+        <field name="name">Bandeja de 24 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="24"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_tray_30" model="uom.uom">
+        <field name="name">Bandeja de 30 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="30"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_2" model="uom.uom">
+        <field name="name">Paquete de 2 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_3" model="uom.uom">
+        <field name="name">Paquete de 3 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="3"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_4" model="uom.uom">
+        <field name="name">Paquete de 4 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="4"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_5" model="uom.uom">
+        <field name="name">Paquete de 5 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="5"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_6" model="uom.uom">
+        <field name="name">Paquete de 6 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="6"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_8" model="uom.uom">
+        <field name="name">Paquete de 8 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="8"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_10" model="uom.uom">
+        <field name="name">Paquete de 10 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="10"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_12" model="uom.uom">
+        <field name="name">Paquete de 12 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="12"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_pack_24" model="uom.uom">
+        <field name="name">Paquete de 24 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="24"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_6" model="uom.uom">
+        <field name="name">Fardo de 6 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="6"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_12" model="uom.uom">
+        <field name="name">Fardo de 12 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="12"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_24" model="uom.uom">
+        <field name="name">Fardo de 24 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="24"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_30" model="uom.uom">
+        <field name="name">Fardo de 30 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="30"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_36" model="uom.uom">
+        <field name="name">Fardo de 36 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="36"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_48" model="uom.uom">
+        <field name="name">Fardo de 48 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="48"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_50" model="uom.uom">
+        <field name="name">Fardo de 50 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="50"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bale_100" model="uom.uom">
+        <field name="name">Fardo de 100 unidades</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="100"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Volumen. Odoo ya aporta L, fl oz (US), qt (US) y gal (US). -->
+    <record id="uom_milliliter" model="uom.uom">
+        <field name="name">Mililitro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.001"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_centiliter" model="uom.uom">
+        <field name="name">Centilitro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.01"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_deciliter" model="uom.uom">
+        <field name="name">Decilitro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.1"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_quarter_liter" model="uom.uom">
+        <field name="name">Cuarto de litro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.25"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_half_liter" model="uom.uom">
+        <field name="name">Medio litro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.5"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_three_quarters_liter" model="uom.uom">
+        <field name="name">Tres cuartos de litro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.75"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_us_pint" model="uom.uom">
+        <field name="name">Pinta estadounidense</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.473176473"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_half_us_gallon" model="uom.uom">
+        <field name="name">Medio galón estadounidense</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1.892705892"/>
+        <field name="rounding" eval="0.001"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_125_ml" model="uom.uom">
+        <field name="name">Botella de 125 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.125"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_200_ml" model="uom.uom">
+        <field name="name">Botella de 200 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.2"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_250_ml" model="uom.uom">
+        <field name="name">Botella de 250 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.25"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_330_ml" model="uom.uom">
+        <field name="name">Botella de 330 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.33"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_350_ml" model="uom.uom">
+        <field name="name">Botella de 350 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.35"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_500_ml" model="uom.uom">
+        <field name="name">Botella de 500 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.5"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_600_ml" model="uom.uom">
+        <field name="name">Botella de 600 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.6"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_750_ml" model="uom.uom">
+        <field name="name">Botella de 750 ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor_inv" eval="0.75"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_1_l" model="uom.uom">
+        <field name="name">Botella de 1 litro</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_1_5_l" model="uom.uom">
+        <field name="name">Botella de 1.5 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1.5"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_2_l" model="uom.uom">
+        <field name="name">Botella de 2 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_bottle_3_l" model="uom.uom">
+        <field name="name">Botella de 3 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="3"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_5_l" model="uom.uom">
+        <field name="name">Recipiente de 5 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="5"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_10_l" model="uom.uom">
+        <field name="name">Recipiente de 10 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="10"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_15_l" model="uom.uom">
+        <field name="name">Recipiente de 15 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="15"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_20_l" model="uom.uom">
+        <field name="name">Recipiente de 20 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="20"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_container_25_l" model="uom.uom">
+        <field name="name">Recipiente de 25 litros</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="25"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="uom_jug_5_us_gallons" model="uom.uom">
+        <field name="name">Garrafón de 5 galones estadounidenses</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="18.927058920"/>
+        <field name="rounding" eval="1"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

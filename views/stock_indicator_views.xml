@@ -1,0 +1,51 @@
+<odoo>
+    <record id="product_template_form_stock_indicator" model="ir.ui.view">
+        <field name="name">product.template.form.presentation.stock.indicator</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group string="Semáforo de existencias" groups="stock.group_stock_user"
+                       invisible="not presentation_stock_indicator_state">
+                    <field name="presentation_stock_indicator_state" widget="badge"
+                           decoration-danger="presentation_stock_indicator_state in ('empty', 'minimum')"
+                           decoration-warning="presentation_stock_indicator_state == 'medium'"
+                           decoration-success="presentation_stock_indicator_state == 'available'"/>
+                    <field name="presentation_stock_indicator_custom"/>
+                    <field name="presentation_stock_indicator_minimum" invisible="not presentation_stock_indicator_custom"/>
+                    <field name="presentation_stock_indicator_medium" invisible="not presentation_stock_indicator_custom"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_stock_indicator" model="ir.ui.view">
+        <field name="name">product.template.kanban.presentation.stock.indicator</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.product_template_kanban_stock_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[field[@name='qty_available']]" position="after">
+                <div groups="stock.group_stock_user" t-if="record.presentation_stock_indicator_state.raw_value">
+                    <field name="presentation_stock_indicator_state" widget="badge"
+                           decoration-danger="presentation_stock_indicator_state in ('empty', 'minimum')"
+                           decoration-warning="presentation_stock_indicator_state == 'medium'"
+                           decoration-success="presentation_stock_indicator_state == 'available'"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_list_stock_indicator" model="ir.ui.view">
+        <field name="name">product.template.list.presentation.stock.indicator</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_stock_product_template_tree"/>
+        <field name="arch" type="xml">
+            <field name="qty_available" position="after">
+                <field name="presentation_stock_indicator_state" widget="badge" optional="show" groups="stock.group_stock_user"
+                       decoration-danger="presentation_stock_indicator_state in ('empty', 'minimum')"
+                       decoration-warning="presentation_stock_indicator_state == 'medium'"
+                       decoration-success="presentation_stock_indicator_state == 'available'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

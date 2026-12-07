@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="sale_order_form_presentations" model="ir.ui.view">
+    <field name="name">sale.order.form.product.presentations</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="before">
+        <field name="sale_presentation_eligible" column_invisible="True"/>
+        <field name="presentation_has_limit" column_invisible="True"/>
+        <field name="presentation_max_extra" column_invisible="True"/>
+        <field name="presentation_id" string="Presentación"
+               domain="[('product_id', '=', product_id), ('active', '=', True), ('company_id', '=', parent.company_id)]"
+               options="{'no_create': True, 'no_open': True}"
+               invisible="not sale_presentation_eligible"
+               readonly="qty_invoiced &gt; 0" optional="show"/>
+        <field name="presentation_extra_qty" string="Adicionales"
+               invisible="not presentation_id" readonly="qty_invoiced &gt; 0"
+               options="{'type': 'number'}" optional="show"/>
+        <field name="presentation_unit_final_price" string="Precio final/ud."
+               widget="monetary" invisible="not presentation_id" readonly="1" optional="show"/>
+        <field name="presentation_summary" string="Composición"
+               invisible="not presentation_id" readonly="1" optional="hide"/>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="attributes">
+        <attribute name="readonly">is_downpayment or presentation_id</attribute>
+        <attribute name="force_save">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+        <attribute name="readonly">qty_invoiced &gt; 0 or presentation_id</attribute>
+        <attribute name="force_save">1</attribute>
+      </xpath>
+
+      <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="after">
+        <field name="sale_presentation_eligible" invisible="1"/>
+        <field name="presentation_has_limit" invisible="1"/>
+        <field name="presentation_max_extra" invisible="1"/>
+        <field name="presentation_id"
+               domain="[('product_id', '=', product_id), ('active', '=', True), ('company_id', '=', parent.company_id)]"
+               options="{'no_create': True, 'no_open': True}"
+               invisible="not sale_presentation_eligible" readonly="qty_invoiced &gt; 0"/>
+        <field name="presentation_extra_qty"
+               invisible="not presentation_id" readonly="qty_invoiced &gt; 0"
+               options="{'type': 'number'}"/>
+        <field name="presentation_unit_final_price"
+               widget="monetary" invisible="not presentation_id" readonly="1"/>
+        <field name="presentation_summary" invisible="not presentation_id" readonly="1"/>
+        <div class="alert alert-info" role="alert" invisible="not presentation_id">
+          Las unidades adicionales conservan el precio de la presentación elegida.
+          <span invisible="not presentation_has_limit">
+            Máximo permitido: <field name="presentation_max_extra" class="oe_inline"/> adicionales.
+          </span>
+          <span invisible="presentation_has_limit">Esta presentación no tiene límite.</span>
+        </div>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/form//field[@name='product_uom_qty']" position="attributes">
+        <attribute name="readonly">presentation_id</attribute>
+        <attribute name="force_save">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="attributes">
+        <attribute name="readonly">presentation_id</attribute>
+        <attribute name="force_save">1</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>

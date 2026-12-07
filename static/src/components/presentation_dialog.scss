@@ -1,0 +1,249 @@
+.presentation-dialog {
+    --presentation-accent: var(--bs-primary, #714b67);
+    --presentation-border: var(--bs-border-color, #dee2e6);
+    --presentation-muted: var(--bs-secondary-color, #626d7b);
+    --presentation-tint: rgba(var(--bs-primary-rgb, 113, 75, 103), 0.08);
+
+    .modal-header,
+    .modal-footer {
+        padding-block: 0.75rem;
+    }
+
+    .presentation-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(205px, 30%);
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .presentation-list {
+        border: 1px solid var(--presentation-border);
+        border-radius: 0.6rem;
+        overflow: hidden;
+    }
+
+    .presentation-columns,
+    .presentation-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 5.1rem 4.6rem;
+        align-items: center;
+        gap: 0.55rem;
+        width: 100%;
+        text-align: end;
+
+        > :first-child {
+            text-align: start;
+        }
+    }
+
+    .presentation-columns {
+        padding: 0.45rem 0.75rem;
+        color: var(--presentation-muted);
+        background: var(--bs-tertiary-bg, #f5f6f7);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .presentation-row {
+        min-height: 44px;
+        padding: 0.35rem 0.75rem;
+        border: 0;
+        border-top: 1px solid var(--presentation-border);
+        background: transparent;
+        color: inherit;
+        font-variant-numeric: tabular-nums;
+
+        &:hover,
+        &.is-selected {
+            background: var(--presentation-tint);
+        }
+
+        &.is-selected {
+            box-shadow: inset 3px 0 var(--presentation-accent);
+            color: var(--presentation-accent);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--presentation-accent);
+            outline-offset: -2px;
+        }
+    }
+
+    .presentation-row-name {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-width: 0;
+
+        > span {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.1rem 0.5rem;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .presentation-row small,
+    .presentation-selected span,
+    .presentation-totals small,
+    .presentation-quantity-help {
+        color: var(--presentation-muted);
+    }
+
+    .presentation-amount,
+    .presentation-rate {
+        white-space: nowrap;
+    }
+
+    .presentation-selection {
+        min-width: 0;
+        padding: 0.8rem;
+        border: 1px solid var(--presentation-border);
+        border-radius: 0.6rem;
+        background: var(--bs-tertiary-bg, #f8f9fa);
+    }
+
+    .presentation-selected {
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--presentation-border);
+
+        h4 {
+            margin: 0 0 0.15rem;
+            font-size: 1rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        span {
+            font-size: 0.85rem;
+        }
+    }
+
+    .presentation-quantity {
+        padding-block: 0.65rem;
+
+        label {
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+    }
+
+    .presentation-stepper {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 0.35rem;
+
+        .btn,
+        .form-control {
+            min-height: 44px;
+        }
+
+        input {
+            appearance: textfield;
+            padding-inline: 0.2rem;
+        }
+
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            appearance: none;
+            margin: 0;
+        }
+    }
+
+    .presentation-quantity-help {
+        margin-top: 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    .presentation-totals {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0.65rem 0.75rem;
+        border-radius: 0.45rem;
+        background: var(--presentation-tint);
+    }
+
+    .presentation-payable {
+        display: grid;
+        gap: 0.4rem;
+        min-width: 0;
+    }
+
+    .presentation-total-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    .presentation-grand-total {
+        color: var(--bs-primary, #714b67);
+        font-size: 1.875rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        text-align: end;
+    }
+
+    .presentation-total-editor {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.3rem;
+        min-width: 0;
+        min-height: 3.25rem;
+        padding: 0.4rem 0.65rem;
+        background-color: var(--bs-body-bg, #fff);
+        border: 1px solid var(--bs-primary, #714b67);
+        border-radius: var(--bs-border-radius, 0.25rem);
+        cursor: text;
+
+        &:focus-within {
+            box-shadow: 0 0 0 0.15rem rgba(var(--bs-primary-rgb, 113, 75, 103), 0.25);
+        }
+
+        input {
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: 100%;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: end;
+
+            &::placeholder {
+                color: inherit;
+                opacity: 1;
+            }
+        }
+    }
+
+    .presentation-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-inline-start: auto;
+
+        .btn {
+            min-height: 44px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .presentation-layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.7rem;
+        }
+
+        .presentation-actions {
+            width: 100%;
+
+            .btn-primary {
+                flex: 1;
+            }
+        }
+    }
+}

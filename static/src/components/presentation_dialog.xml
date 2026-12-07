@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="pos_product_presentations_v18.PresentationDialog">
+    <Dialog title="props.product.display_name || props.product.name" size="'lg'" contentClass="'presentation-dialog'">
+      <div class="presentation-layout">
+        <section class="presentation-catalog" aria-label="Presentaciones disponibles">
+          <div class="presentation-list" role="group" aria-label="Presentaciones">
+            <div class="presentation-columns" aria-hidden="true">
+              <span>Presentación</span><span>Precio</span><span>Por unidad</span>
+            </div>
+            <button t-foreach="sortedPresentations" t-as="p" t-key="p.id"
+                    type="button" class="presentation-row"
+                    t-att-class="{'is-selected': selected.id === p.id}"
+                    t-att-aria-pressed="selected.id === p.id ? 'true' : 'false'"
+                    t-on-click="() => this.selectPresentation(p)">
+              <span class="presentation-row-name">
+                <i class="fa presentation-indicator" aria-hidden="true"
+                   t-att-class="selected.id === p.id ? 'fa-check-circle' : 'fa-circle-o'"/>
+                <span>
+                  <strong t-esc="p.name"/>
+                  <small><t t-esc="p.quantity_units"/> <t t-esc="props.product.uom_id.name"/></small>
+                </span>
+              </span>
+              <strong class="presentation-amount" t-esc="formatPrice(presentationTotal(p))"/>
+              <small class="presentation-rate" t-esc="formatPrice(presentationUnitPrice(p))"/>
+            </button>
+          </div>
+        </section>
+
+        <section class="presentation-selection" aria-label="Detalle del pedido">
+          <div class="presentation-selected">
+            <div>
+              <h4 t-esc="selected.name"/>
+              <span><t t-esc="selected.quantity_units"/> <t t-esc="props.product.uom_id.name"/> por <t t-esc="formatPrice(presentationTotal(selected))"/></span>
+            </div>
+          </div>
+
+          <div class="presentation-quantity">
+            <label for="presentation-extra-units">Unidades adicionales</label>
+            <div class="presentation-stepper">
+              <button type="button" class="btn btn-outline-secondary" aria-label="Quitar una unidad adicional"
+                      t-on-click="() => this.changeExtraUnits(-1)" t-att-disabled="extraUnits &lt;= 0">−</button>
+              <input id="presentation-extra-units" type="number" min="0" t-att-step="props.quantityStep" inputmode="decimal"
+                     t-att-max="maxExtraUnits === null ? undefined : maxExtraUnits"
+                     class="form-control text-center fw-bold" t-model="state.extraUnits"/>
+              <button type="button" class="btn btn-outline-secondary" aria-label="Agregar una unidad adicional"
+                      t-on-click="() => this.changeExtraUnits(1)"
+                      t-att-disabled="maxExtraUnits !== null &amp;&amp; extraUnits >= maxExtraUnits">+</button>
+            </div>
+            <div class="presentation-quantity-help">
+              <t t-esc="formatPrice(presentationUnitPrice(selected))"/> por unidad adicional.
+              <div t-if="nextPresentation">Máximo <t t-esc="maxExtraUnits"/>. Desde <t t-esc="nextPresentation.quantity_units"/> unidades, elige <strong t-esc="nextPresentation.name"/>.</div>
+            </div>
+          </div>
+
+          <div class="presentation-totals" aria-live="polite">
+            <div class="presentation-payable">
+              <label for="presentation-custom-total" class="presentation-total-label">Total con impuestos</label>
+              <div t-if="props.canEditTotal" class="presentation-total-editor presentation-grand-total">
+                <span t-if="props.currency.position !== 'after'" aria-hidden="true" t-esc="props.currency.symbol"/>
+                <input id="presentation-custom-total" type="text" inputmode="decimal"
+                       t-att-placeholder="formatPrice(subtotal, false)" t-model="state.customTotal"/>
+                <span t-if="props.currency.position === 'after'" aria-hidden="true" t-esc="props.currency.symbol"/>
+              </div>
+              <strong t-else="" class="presentation-grand-total" t-esc="formatPrice(subtotal)"/>
+            </div>
+            <small><t t-esc="totalUnits"/> <t t-esc="props.product.uom_id.name"/> en total</small>
+          </div>
+
+          <div t-if="state.error" class="alert alert-danger mt-2 mb-0" role="alert" t-esc="state.error"/>
+        </section>
+      </div>
+
+      <t t-set-slot="footer">
+        <div class="presentation-actions">
+          <button type="button" class="btn btn-secondary" t-on-click="cancel">Cancelar</button>
+          <button type="button" class="btn btn-primary" t-on-click="confirm">Agregar al pedido</button>
+        </div>
+      </t>
+    </Dialog>
+  </t>
+</templates>

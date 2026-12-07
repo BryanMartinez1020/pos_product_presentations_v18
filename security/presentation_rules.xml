@@ -1,0 +1,7 @@
+<odoo>
+    <record id="rule_presentation_company" model="ir.rule">
+        <field name="name">Presentaciones: compañías autorizadas</field>
+        <field name="model_id" ref="model_pos_product_presentation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

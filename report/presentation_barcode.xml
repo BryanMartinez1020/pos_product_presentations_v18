@@ -1,0 +1,148 @@
+<odoo>
+    <record id="paperformat_presentation_barcode" model="report.paperformat">
+        <field name="name">Etiqueta de presentación 80 × 40 mm</field>
+        <field name="format">custom</field>
+        <field name="page_width">80</field>
+        <field name="page_height">40</field>
+        <field name="margin_top">2</field>
+        <field name="margin_bottom">2</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+    </record>
+
+    <template id="presentation_barcode_label">
+        <div class="text-center" t-att-style="'height:%smm; overflow:hidden; font-size:%spt; line-height:1.1; padding:1mm;' % (label_height, 7 if compact else 9)">
+            <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                <strong t-field="presentation.product_id.display_name"/>
+            </div>
+            <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                <span t-field="presentation.name"/> · <span t-field="presentation.quantity_units"/>
+                <span t-field="presentation.product_id.uom_id"/>
+            </div>
+            <t t-out="barcode_image"/>
+            <div style="font-family:monospace; font-size:6pt; white-space:nowrap;" t-field="presentation.barcode"/>
+            <div t-if="wizard.extra_html" t-field="wizard.extra_html"
+                 style="max-height:100%; overflow:hidden; word-wrap:break-word;"/>
+        </div>
+    </template>
+
+    <template id="report_presentation_barcode">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard">
+                <t t-set="validated" t-value="wizard._validate_print_request()"/>
+                <t t-set="presentation" t-value="wizard.presentation_id"/>
+                <t t-set="compact" t-value="False"/>
+                <t t-set="label_height" t-value="34"/>
+                <t t-set="barcode_image">
+                    <div t-field="presentation.barcode"
+                         t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 900, 'height': 160, 'img_style': wizard._wide_label_barcode_style()}"/>
+                </t>
+                <div class="article" t-att-data-oe-model="wizard._name" t-att-data-oe-id="wizard.id">
+                    <div t-foreach="range(wizard.quantity)" t-as="label"
+                         t-att-style="'padding:1mm 2mm; page-break-after:%s;' % ('auto' if label_last else 'always')">
+                        <t t-call="pos_product_presentations_v18.presentation_barcode_label"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_presentation_barcode_sheet">
+        <t t-foreach="docs" t-as="wizard">
+            <t t-set="values" t-value="wizard._native_label_values()"/>
+            <t t-set="quantity" t-value="values['quantity']"/>
+            <t t-set="page_numbers" t-value="values['page_numbers']"/>
+            <t t-set="pricelist" t-value="values['pricelist']"/>
+            <t t-set="extra_html" t-value="values['extra_html']"/>
+            <t t-set="presentation_label_ean13" t-value="wizard._uses_ean13()"/>
+            <t t-if="wizard.print_format == '2x7xprice'" t-call="product.report_producttemplatelabel2x7"/>
+            <t t-elif="wizard.print_format == '4x7xprice'" t-call="product.report_producttemplatelabel4x7"/>
+            <t t-elif="wizard.print_format == '4x12'" t-call="product.report_producttemplatelabel4x12noprice"/>
+            <t t-elif="wizard.print_format == '4x12xprice'" t-call="product.report_producttemplatelabel4x12"/>
+        </t>
+    </template>
+
+    <template id="presentation_label_barcode_2x7" inherit_id="product.report_simple_label2x7">
+        <xpath expr="//t[@t-set='barcode_size']" position="attributes">
+            <attribute name="t-value">'width:37.3mm;height:18mm' if presentation_label_ean13 else 'width:33mm;height:14mm'</attribute>
+        </xpath>
+    </template>
+
+    <template id="presentation_label_barcode_4x7" inherit_id="product.report_simple_label4x7">
+        <xpath expr="//t[@t-set='barcode_size']" position="attributes">
+            <attribute name="t-value">'width:37.3mm;height:14mm' if presentation_label_ean13 else 'width:33mm;height:8mm'</attribute>
+        </xpath>
+    </template>
+
+    <template id="presentation_label_barcode_4x12" inherit_id="product.report_simple_label4x12">
+        <xpath expr="//t[@t-set='barcode_size']" position="attributes">
+            <attribute name="t-value">'width:37.3mm;height:7mm' if presentation_label_ean13 else 'width:33mm;height:4mm'</attribute>
+        </xpath>
+    </template>
+
+    <template id="presentation_label_barcode_4x12_no_price" inherit_id="product.report_simple_label4x12_no_price">
+        <xpath expr="//t[@t-set='barcode_size']" position="attributes">
+            <attribute name="t-value">'width:37.3mm;height:7mm' if presentation_label_ean13 else 'width:33mm;height:4mm'</attribute>
+        </xpath>
+    </template>
+
+    <template id="presentation_label_barcode_dymo" inherit_id="product.report_simple_label_dymo">
+        <xpath expr="//div[@t-out='barcode']" position="attributes">
+            <attribute name="t-options">{'widget': 'barcode', 'quiet': 1 if presentation_label_ean13 else 0, 'symbology': 'auto', 'img_style': 'width:37.3mm;height:10mm' if presentation_label_ean13 else barcode_size}</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_presentation_barcode_zpl"><t t-foreach="docs" t-as="wizard">
+        <t t-set="values" t-value="wizard._native_zpl_values()"/>
+        <t t-set="rendered">
+            <t t-call="stock.label_product_product_view">
+                <t t-set="quantity" t-value="values['quantity']"/>
+                <t t-set="price_included" t-value="values['price_included']"/>
+                <t t-set="pricelist" t-value="values['pricelist']"/>
+            </t>
+        </t>
+        <t t-out="wizard._escape_native_zpl_fields(rendered)"/>
+    </t></template>
+
+    <record id="action_report_presentation_barcode" model="ir.actions.report">
+        <field name="name">Etiqueta de presentación</field>
+        <field name="model">pos.presentation.label.layout</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pos_product_presentations_v18.report_presentation_barcode</field>
+        <field name="paperformat_id" ref="paperformat_presentation_barcode"/>
+    </record>
+
+    <record id="action_report_presentation_barcode_dymo" model="ir.actions.report">
+        <field name="name">Etiqueta de presentación Dymo</field>
+        <field name="model">pos.presentation.label.layout</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pos_product_presentations_v18.report_presentation_barcode_dymo</field>
+        <field name="paperformat_id" ref="product.paperformat_label_sheet_dymo"/>
+    </record>
+    <template id="report_presentation_barcode_dymo">
+        <t t-foreach="docs" t-as="wizard">
+            <t t-set="values" t-value="wizard._native_label_values()"/>
+            <t t-call="product.report_producttemplatelabel_dymo">
+                <t t-set="presentation_label_ean13" t-value="wizard._uses_ean13()"/>
+                <t t-set="quantity" t-value="values['quantity']"/>
+                <t t-set="pricelist" t-value="values['pricelist']"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_presentation_barcode_sheet" model="ir.actions.report">
+        <field name="name">Hoja de etiquetas de presentación</field>
+        <field name="model">pos.presentation.label.layout</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pos_product_presentations_v18.report_presentation_barcode_sheet</field>
+        <field name="paperformat_id" ref="product.paperformat_label_sheet"/>
+    </record>
+
+    <record id="action_report_presentation_barcode_zpl" model="ir.actions.report">
+        <field name="name">Etiqueta de presentación ZPL</field>
+        <field name="model">pos.presentation.label.layout</field>
+        <field name="report_type">qweb-text</field>
+        <field name="report_name">pos_product_presentations_v18.report_presentation_barcode_zpl</field>
+        <field name="print_report_name">'Etiquetas de presentación.zpl'</field>
+    </record>
+</odoo>

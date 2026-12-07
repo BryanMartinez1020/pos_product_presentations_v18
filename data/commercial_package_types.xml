@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="package_type_bag" model="stock.package.type">
+        <field name="name">Bolsa</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_bottle" model="stock.package.type">
+        <field name="name">Botella</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_can" model="stock.package.type">
+        <field name="name">Lata</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_sachet" model="stock.package.type">
+        <field name="name">Sobre</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_bar" model="stock.package.type">
+        <field name="name">Barra</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_roll" model="stock.package.type">
+        <field name="name">Rollo</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_cup" model="stock.package.type">
+        <field name="name">Vaso</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_tub" model="stock.package.type">
+        <field name="name">Bote</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_jar" model="stock.package.type">
+        <field name="name">Frasco</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_pot" model="stock.package.type">
+        <field name="name">Tarro</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_tetra_pak" model="stock.package.type">
+        <field name="name">Tetra Pak</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_tray" model="stock.package.type">
+        <field name="name">Bandeja</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_carton" model="stock.package.type">
+        <field name="name">Cartón</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_bucket" model="stock.package.type">
+        <field name="name">Cubeta</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_jerrycan" model="stock.package.type">
+        <field name="name">Bidón</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_jug" model="stock.package.type">
+        <field name="name">Garrafón</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_block" model="stock.package.type">
+        <field name="name">Bloque</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_sack" model="stock.package.type">
+        <field name="name">Saco</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_box" model="stock.package.type">
+        <field name="name">Caja</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_pack" model="stock.package.type">
+        <field name="name">Paquete</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_bale" model="stock.package.type">
+        <field name="name">Fardo</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="package_type_basket" model="stock.package.type">
+        <field name="name">Canasta</field>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="pos_product_presentations_v18.Orderline"
+     t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+    <xpath expr="//t[@t-slot='default']" position="before">
+      <li t-if="line.presentationDescription" class="text-muted">
+        <i class="fa fa-cubes me-1" role="img" aria-label="Presentación"/>
+        <t t-esc="line.presentationDescription"/>
+      </li>
+    </xpath>
+  </t>
+</templates>

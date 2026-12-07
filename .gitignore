@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Odoo runtime and generated files
+*.log
+*.pid
+*.dump
+*.sql
+filestore/
+.local/
+
+# Excel temporary files
+~$*.xlsx
+~$*.xls
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Local environments
+.env
+.env.*
+venv/
+.venv/

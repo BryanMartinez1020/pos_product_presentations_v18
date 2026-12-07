@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_presentation_manager,pos.product.presentation manager,model_pos_product_presentation,point_of_sale.group_pos_manager,1,1,1,1
+access_presentation_user,pos.product.presentation user,model_pos_product_presentation,point_of_sale.group_pos_user,1,0,0,0
+access_presentation_sale_user,pos.product.presentation sale user,model_pos_product_presentation,sales_team.group_sale_salesman,1,0,0,0
+access_presentation_import_wizard,pos.presentation.import.wizard,model_pos_presentation_import_wizard,point_of_sale.group_pos_manager,1,1,1,1
+access_presentation_label_layout,pos.presentation.label.layout,model_pos_presentation_label_layout,base.group_user,1,1,1,1

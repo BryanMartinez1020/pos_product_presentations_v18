@@ -1,0 +1,25 @@
+<odoo>
+    <record id="presentation_label_layout_form" model="ir.ui.view">
+        <field name="name">pos.presentation.label.layout.form</field>
+        <field name="model">pos.presentation.label.layout</field>
+        <field name="arch" type="xml">
+            <form string="Elegir diseño de etiquetas">
+                <field name="presentation_id" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="quantity"/>
+                        <field name="print_format" widget="radio"/>
+                    </group>
+                    <group>
+                        <label for="extra_html" colspan="2"/>
+                        <field name="extra_html" nolabel="1" colspan="2"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Confirmar" class="btn-primary"/>
+                    <button special="cancel" string="Descartar" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
